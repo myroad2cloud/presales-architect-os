@@ -29,7 +29,7 @@ A local workspace for pre-sales planning in ten steps. The AI proposes, the code
 
 ## Does it work?
 
-It does one thing today: validate a staffing plan and optionally save it, and show the workflow status. 66 unit tests cover each rule, the storage chain, the guards, the workflow table and the documents. It does not estimate cost, build a schedule or produce a bid pack yet. Those steps are marked Not built in [docs/WORKFLOW.md](docs/WORKFLOW.md).
+It does one thing today: validate a staffing plan and optionally save it, and show the workflow status. Unit tests cover each rule, the storage chain, the guards, the workflow table and the documents. It does not estimate cost, build a schedule or produce a bid pack yet. Those steps are marked Not built in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ## Quick start (Windows, PowerShell 7)
 
@@ -79,7 +79,7 @@ Cost, scheduling, scenarios, a bid pack, model-based reading of documents, any a
 | `scripts/` ([README](scripts/README.md)) | Gates and guards |
 | `specifications/` ([README](specifications/README.md)) | The rules in full, loaded when needed |
 | `docs/` ([README](docs/README.md)) | The workflow table, approvals, validation reports, limitations, archive, proposals |
-| `.claude/` | Slash commands (`commands/`), skills (`skills/`) and permissions (`settings.json`) |
+| `.claude/` | Slash commands (`commands/`), skills (`skills/`, [index](.claude/skills/README.md)) and permissions (`settings.json`) |
 | `.github/` | CI and the pull request template |
 | `inputs/` | Your local drop folder (ignored by Git) |
 | Root files | `CLAUDE.md` and `AGENTS.md` (assistant rules), `CONTRIBUTING.md`, `SETUP.md`, `SECURITY.md`, `CHANGELOG.md`, `pyproject.toml`, `requirements.in` |

@@ -1,5 +1,5 @@
 ---
-framework_version: 0.1.1
+framework_version: 0.1.2
 ---
 
 # Agent guidelines: Presales Architect OS
@@ -8,9 +8,10 @@ This file is a thin pointer. The rules live in one place so that nothing drifts.
 
 1. [`CLAUDE.md`](CLAUDE.md): the project rules, the staffing hard constraints and the authority rules. If another file disagrees with it, `CLAUDE.md` wins.
 2. [`docs/WORKFLOW.md`](docs/WORKFLOW.md): the 10 workflow steps, who acts at each, and what is built. Generated from `config/workflows/`.
-3. [`.claude/commands/`](.claude/commands/): the slash commands. Each is a short wrapper around one Python verb in `engines/cli.py`.
-4. [`config/workflows/routing.yaml`](config/workflows/routing.yaml): which commands are implemented and which are only proposed.
-5. [`SECURITY.md`](SECURITY.md): what is and is not protected.
+3. [`.claude/skills/`](.claude/skills/README.md): the skills (`staffing-rules-review`, `approval-records`) and the rules every skill follows.
+4. [`.claude/commands/`](.claude/commands/): the slash commands. Each is a short wrapper around one Python verb in `engines/cli.py`.
+5. [`config/workflows/routing.yaml`](config/workflows/routing.yaml): which commands are implemented and which are only proposed.
+6. [`SECURITY.md`](SECURITY.md): what is and is not protected.
 
 ## What every agent must do
 

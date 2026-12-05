@@ -1,4 +1,4 @@
-# Known limitations (release 0.1.1)
+# Known limitations (release 0.1.2)
 
 - Two commands exist: `/check` (the staffing check, part of step 5) and `/status`. Steps 1, 3, 4, 6, 7, 8 and 10 are stubs marked Not built; cost, scheduling, scenarios, bid pack and export do not exist.
 - Step 4 (Design) has no command and no decision on whether it becomes a command or a web page.

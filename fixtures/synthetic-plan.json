@@ -1,0 +1,11 @@
+{
+  "engagement_id": "synthetic-demo",
+  "data_origin": "synthetic",
+  "weeks": 8,
+  "positions": [
+    { "position_id": "ARC-LEAD-01", "role": "Lead architect", "slots": [1, 1, 1, 1, 1, 1, 1, 1] },
+    { "position_id": "ENG-BUILD-01", "role": "Build engineer", "slots": [0, 1, 1, 1, 1, 1, 0, 0] },
+    { "position_id": "ENG-BUILD-02", "role": "Build engineer", "slots": [0, 0, 1, 1, 1, 1, 1, 0] },
+    { "position_id": "PMO-MGR-01", "role": "Project manager", "slots": [1, 1, 1, 1, 1, 1, 1, 1] }
+  ]
+}

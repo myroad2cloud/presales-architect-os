@@ -1,0 +1,85 @@
+# The 10-step workflow. This is the single source for docs/WORKFLOW.md (generated) and for `/status`.
+# Commands are not listed here: they come from routing.yaml, where each route names its `step`.
+# status: built | partial | proposed | manual.   actor: who acts at this step.
+# folder: where the step's results land inside engagements/<id>/ (null when it writes somewhere else).
+steps:
+  - id: 1
+    name: Set up
+    actor: code
+    code: engines/stages/setup
+    folder: versions
+    reads: nothing
+    writes: "engagements/<id>/versions/"
+    status: proposed
+  - id: 2
+    name: Drop files
+    actor: person
+    code: null
+    folder: null
+    reads: nothing
+    writes: "inputs/ (made-up files only)"
+    status: manual
+  - id: 3
+    name: Intake
+    actor: AI proposes, person decides
+    code: engines/stages/intake
+    folder: intake
+    reads: "inputs/"
+    writes: "engagements/<id>/intake/"
+    status: proposed
+  - id: 4
+    name: Design
+    actor: person
+    code: engines/stages/design
+    folder: design
+    reads: "intake/"
+    writes: "engagements/<id>/design/"
+    status: proposed
+  - id: 5
+    name: Estimate
+    actor: code
+    code: engines/stages/estimate
+    folder: estimate
+    reads: "accepted plan"
+    writes: "engagements/<id>/estimate/"
+    status: partial
+  - id: 6
+    name: Research
+    actor: code looks up, person decides
+    code: engines/stages/research
+    folder: research
+    reads: "claims"
+    writes: "engagements/<id>/research/"
+    status: proposed
+  - id: 7
+    name: Review
+    actor: code reports, AI advises
+    code: engines/stages/review
+    folder: review
+    reads: "estimate/, research/"
+    writes: "engagements/<id>/review/"
+    status: proposed
+  - id: 8
+    name: Export
+    actor: code
+    code: engines/stages/export
+    folder: exports
+    reads: "a saved snapshot"
+    writes: "engagements/<id>/exports/"
+    status: proposed
+  - id: 9
+    name: Approve
+    actor: person
+    code: null
+    folder: approvals
+    reads: "an exported snapshot"
+    writes: "engagements/<id>/approvals/ (a person writes it by hand)"
+    status: manual
+  - id: 10
+    name: Outcome
+    actor: person
+    code: engines/stages/outcome
+    folder: outcome.json
+    reads: "a snapshot"
+    writes: "engagements/<id>/outcome.json"
+    status: proposed

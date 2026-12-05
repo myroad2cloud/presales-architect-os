@@ -1,0 +1,9 @@
+# Copy to APR-001.yaml and fill in by hand. Do not let an assistant fill in `approver`, `date` or `decision`.
+id: APR-001
+type: data-rule            # data-rule | technical-authorization | exception | release
+decision: pending          # pending | approved | rejected
+approver: ""               # the person who decides
+date: ""                   # YYYY-MM-DD
+evidence: ""               # where the person said it (message, meeting, ticket)
+scope: []                  # exactly what is authorised
+conditions: []             # limits, for example "synthetic data only"

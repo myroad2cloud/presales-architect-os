@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "position_id": {
+          "description": "Unique ID such as ARC-LEAD-01",
+          "title": "Position Id",
+          "type": "string"
+        },
+        "role": {
+          "description": "Role name; positions with the same role are checked for splits",
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "slots": {
+          "description": "One value per week: 1 assigned, 0 not assigned",
+          "items": {
+            "type": "number"
+          },
+          "title": "Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "position_id",
+        "role",
+        "slots"
+      ],
+      "title": "Position",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data_origin": {
+      "const": "synthetic",
+      "default": "synthetic",
+      "title": "Data Origin",
+      "type": "string"
+    },
+    "engagement_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]{1,39}$",
+      "title": "Engagement Id",
+      "type": "string"
+    },
+    "positions": {
+      "items": {
+        "$ref": "#/$defs/Position"
+      },
+      "title": "Positions",
+      "type": "array"
+    },
+    "weeks": {
+      "maximum": 260,
+      "minimum": 1,
+      "title": "Weeks",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "engagement_id",
+    "weeks",
+    "positions"
+  ],
+  "title": "StaffingPlan",
+  "type": "object"
+}

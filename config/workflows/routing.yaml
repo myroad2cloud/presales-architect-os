@@ -1,0 +1,54 @@
+# Routing definition. A command marked `implemented` has a file in .claude/commands and a verb in engines/cli.py.
+# Every other command is only PROPOSED: it does not exist yet and needs the owner's approval before anyone builds it.
+# `step` is the workflow step (see workflow.yaml) the command belongs to; 0 means it works at any step.
+routes:
+  - command: /status
+    step: 0
+    scope: Show which workflow steps are built and which have data for an engagement
+    approval_gates: []
+    status: implemented
+  - command: /start
+    step: 0
+    scope: Guided first run on made-up files in a throwaway engagement
+    approval_gates: []
+    status: proposed
+  - command: /reset
+    step: 0
+    scope: Clear inputs or one local engagement after a typed confirmation
+    approval_gates: []
+    status: proposed
+  - command: /setup
+    step: 1
+    scope: Create an engagement folder with versioned records
+    approval_gates: []
+    status: proposed
+  - command: /intake
+    step: 3
+    scope: Read inputs, suggest requirements, conflicts and open questions for a person to accept or reject
+    approval_gates: [requirements]
+    status: proposed
+  - command: /check
+    step: 5
+    scope: Validate a staffing plan against the hard constraints; optionally save it as a draft version
+    approval_gates: [delivery]
+    status: implemented
+  - command: /estimate
+    step: 5
+    scope: Schedule, cost and scenarios from an accepted plan
+    approval_gates: [delivery, commercial]
+    status: proposed
+  - command: /review
+    step: 7
+    scope: Readiness, blockers and claim verdicts, with advice from a fresh reviewer
+    approval_gates: []
+    status: proposed
+  - command: /export
+    step: 8
+    scope: Snapshot and draft bid pack with release checks
+    approval_gates: [release]
+    status: proposed
+  - command: /outcome
+    step: 10
+    scope: Record won, lost, no decision or withdrawn against a snapshot
+    approval_gates: []
+    status: proposed
